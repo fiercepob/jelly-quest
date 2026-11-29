@@ -1,15 +1,18 @@
 extends Area2D
 
 var waveSpeed = 0
+var sinSpeed = 4
 
 var i = randf()
 
 func _ready():
 	
 	if Global.level > 2 and Global.level < 7:
-		waveSpeed = 5
+		waveSpeed = 4
+		sinSpeed = 4
 	else:
-		waveSpeed = 7
+		waveSpeed = 4
+		sinSpeed = 4.5
 	
 	$wave.visible = false
 	Global.canDieFromFloatingBall = false
@@ -52,6 +55,5 @@ func _physics_process(delta):
 			rotation_degrees += waveSpeed * 0.8
 		else:
 			queue_free()
-	
-	var sinValue = (sin(Global.time * 4.5) + 1.0) / 2.0
-	position.y = lerp(64, 195, sinValue)
+	var sinValue = (sin(Global.time * sinSpeed) + 1.0) / 2.0
+	position.y = lerp(72, 195, sinValue)

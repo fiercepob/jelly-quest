@@ -27,7 +27,7 @@ func _physics_process(delta):
 		yVel = jumpStrength * -1
 		jumps += 1
 		releasedJump = false
-	if Input.is_key_pressed(KEY_S) and canSlam and releasedSlam and Global.canSlam and Global.slamCooldownTimer < 0:
+	if Input.is_key_pressed(KEY_S) and canSlam and not insideGround and releasedSlam and Global.canSlam and Global.slamCooldownTimer < 0:
 		yVel = slamStrength
 		canSlam = false
 		releasedSlam = false
@@ -87,6 +87,15 @@ func _on_lasers_body_entered(body: Node2D) -> void:
 			i -= 0.1
 func _on_waves_body_entered(body: Node2D) -> void:
 	if Global.canDieFromWave:
+		set_physics_process(false)
+		Global.roundEnd.emit()
+		var i = 1.0
+		while i >= 0:
+			await get_tree().create_timer(0.05).timeout
+			modulate = Color(1,1,1,i)
+			i -= 0.1
+func _on_floatingBall_body_entered(body: Node2D) -> void:
+	if Global.canDieFromFloatingBall:
 		set_physics_process(false)
 		Global.roundEnd.emit()
 		var i = 1.0

@@ -142,22 +142,22 @@ func _process(delta):
 				timesBoughtGoldcoinchance += 1
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingFreezeduration and mouseReleased:
 		if timesBoughtFreezeduration == 0:
-			if Global.points >= 5: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 5
-				Global.freezeDuration = 2
-				$freezeDuration/upgradeDisplay.text = "2 seconds"
+			if Global.points >= 7: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 7
+				Global.freezeDuration = 1.5
+				$freezeDuration/upgradeDisplay.text = "1.5 seconds"
 				$freezeDuration/price.text = "15" + " Points"
 				timesBoughtFreezeduration += 1
 		elif timesBoughtFreezeduration == 1:
 			if Global.points >= 15: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
 				Global.points -= 15
-				Global.freezeDuration = 3
-				$freezeDuration/upgradeDisplay.text = "3 seconds"
-				$freezeDuration/price.text = "40" + " Points"
+				Global.freezeDuration = 2
+				$freezeDuration/upgradeDisplay.text = "2 seconds"
+				$freezeDuration/price.text = "50" + " Points"
 				timesBoughtFreezeduration += 1
 		elif timesBoughtFreezeduration == 2:
-			if Global.points >= 40: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 40
+			if Global.points >= 50: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 50
 				Global.freezeDuration = 1000
 				$freezeDuration/upgradeDisplay.text = "infinite"
 				$freezeDuration/price.visible = false

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ceyq3myxtjy8x" path="res://scripts/floating_ball.gd" id="1_yi2n1"]
 [ext_resource type="Texture2D" uid="uid://3wyf6w28l407" path="res://assets/godot rolling ball hazard.png" id="2_e1swn"]
-[ext_resource type="Texture2D" uid="uid://ddyxa137i338d" path="res://assets/godot wave warning.png" id="3_y8wul"]
+[ext_resource type="Texture2D" uid="uid://b0xuj11m2e80w" path="res://assets/godot trampoline alt (1).png" id="3_yi2n1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i8v3i"]
 radius = 55.00909
@@ -18,7 +18,7 @@ texture = ExtResource("2_e1swn")
 [node name="warning" type="Sprite2D" parent="." unique_id=1368549408]
 position = Vector2(1108, 132)
 scale = Vector2(0.541918, 0.5419179)
-texture = ExtResource("3_y8wul")
+texture = ExtResource("3_yi2n1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1456658804]
 shape = SubResource("CircleShape2D_i8v3i")
