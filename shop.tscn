@@ -137,7 +137,7 @@ offset_right = 579.0
 offset_bottom = 197.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "5 points"
+text = "10 points"
 
 [node name="goldCoinChance" type="Area2D" parent="." unique_id=2106429166]
 
@@ -165,7 +165,7 @@ offset_right = 579.0
 offset_bottom = 321.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "5 points"
+text = "6 points"
 
 [node name="freezeDuration" type="Area2D" parent="." unique_id=1617788284]
 
@@ -193,7 +193,7 @@ offset_right = 579.0
 offset_bottom = 448.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "7 points"
+text = "15 points"
 
 [node name="bossfightMaxHealth" type="Area2D" parent="." unique_id=587956466]
 

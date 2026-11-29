@@ -32,7 +32,7 @@ var slamCooldownTimer = 0.0
 
 func reload_game():
 	level = 1
-	points = 0
+	points = 1000
 	gameRunning = false
 	canRegen = false
 	playerSprite = 1

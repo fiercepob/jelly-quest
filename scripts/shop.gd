@@ -72,29 +72,29 @@ func _process(delta):
 			$regen/price.visible = false
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingCoinspawnrate and mouseReleased:
 		if timesBoughtCoinspawnrate == 0:
-			if Global.points >= 5: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 5
-				Global.pointSpawnRate = 1.3333
-				$coinSpawnRate/upgradeDisplay.text = "0.75/second"
-				$coinSpawnRate/price.text = "10" + " Points"
-				timesBoughtCoinspawnrate += 1
-		elif timesBoughtCoinspawnrate == 1:
 			if Global.points >= 10: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
 				Global.points -= 10
-				Global.pointSpawnRate = 1
-				$coinSpawnRate/upgradeDisplay.text = "1/second"
+				Global.pointSpawnRate = 1.3333
+				$coinSpawnRate/upgradeDisplay.text = "0.75/second"
 				$coinSpawnRate/price.text = "20" + " Points"
 				timesBoughtCoinspawnrate += 1
-		elif timesBoughtCoinspawnrate == 2:
+		elif timesBoughtCoinspawnrate == 1:
 			if Global.points >= 20: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
 				Global.points -= 20
-				Global.pointSpawnRate = 0.8
-				$coinSpawnRate/upgradeDisplay.text = "1.25/second"
+				Global.pointSpawnRate = 1
+				$coinSpawnRate/upgradeDisplay.text = "1/second"
 				$coinSpawnRate/price.text = "30" + " Points"
 				timesBoughtCoinspawnrate += 1
-		elif timesBoughtCoinspawnrate == 3:
+		elif timesBoughtCoinspawnrate == 2:
 			if Global.points >= 30: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
 				Global.points -= 30
+				Global.pointSpawnRate = 0.8
+				$coinSpawnRate/upgradeDisplay.text = "1.25/second"
+				$coinSpawnRate/price.text = "40" + " Points"
+				timesBoughtCoinspawnrate += 1
+		elif timesBoughtCoinspawnrate == 3:
+			if Global.points >= 40: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 40
 				Global.pointSpawnRate = 0.6667
 				$coinSpawnRate/upgradeDisplay.text = "1.5/second"
 				$coinSpawnRate/price.visible = false
@@ -107,31 +107,31 @@ func _process(delta):
 				timesBoughtCoinspawnrate += 1
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingGoldcoinchance and mouseReleased:
 		if timesBoughtGoldcoinchance == 0:
-			if Global.points >= 5: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 5
-				Global.goldPointChance = 0.25
-				$goldCoinChance/upgradeDisplay.text = "25% chance"
-				$goldCoinChance/price.text = "10" + " Points"
+			if Global.points >= 6: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 6
+				Global.goldPointChance = 0.15
+				$goldCoinChance/upgradeDisplay.text = "15% chance"
+				$goldCoinChance/price.text = "16" + " Points"
 				timesBoughtGoldcoinchance += 1
 		elif timesBoughtGoldcoinchance == 1:
-			if Global.points >= 10: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 10
-				Global.goldPointChance = 0.5
-				$goldCoinChance/upgradeDisplay.text = "50% chance"
-				$goldCoinChance/price.text = "20" + " Points"
+			if Global.points >= 16: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 16
+				Global.goldPointChance = 0.4
+				$goldCoinChance/upgradeDisplay.text = "40% chance"
+				$goldCoinChance/price.text = "25" + " Points"
 				timesBoughtGoldcoinchance += 1
 		elif timesBoughtGoldcoinchance == 2:
-			if Global.points >= 20: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 20
-				Global.goldPointChance = 0.75
-				$goldCoinChance/upgradeDisplay.text = "75% chance"
-				$goldCoinChance/price.text = "30" + " Points"
+			if Global.points >= 25: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 25
+				Global.goldPointChance = 0.6
+				$goldCoinChance/upgradeDisplay.text = "60% chance"
+				$goldCoinChance/price.text = "40" + " Points"
 				timesBoughtGoldcoinchance += 1
 		elif timesBoughtGoldcoinchance == 3:
-			if Global.points >= 30: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 30
-				Global.goldPointChance = 1
-				$goldCoinChance/upgradeDisplay.text = "100% chance"
+			if Global.points >= 40: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 40
+				Global.goldPointChance = 0.8
+				$goldCoinChance/upgradeDisplay.text = "80% chance"
 				$goldCoinChance/price.visible = false
 				$goldCoinChance.input_pickable = false
 				var shop_sold = shop_sold_scene.instantiate()
@@ -142,22 +142,22 @@ func _process(delta):
 				timesBoughtGoldcoinchance += 1
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingFreezeduration and mouseReleased:
 		if timesBoughtFreezeduration == 0:
-			if Global.points >= 7: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 7
-				Global.freezeDuration = 1.5
-				$freezeDuration/upgradeDisplay.text = "1.5 seconds"
-				$freezeDuration/price.text = "15" + " Points"
-				timesBoughtFreezeduration += 1
-		elif timesBoughtFreezeduration == 1:
 			if Global.points >= 15: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
 				Global.points -= 15
+				Global.freezeDuration = 1.5
+				$freezeDuration/upgradeDisplay.text = "1.5 seconds"
+				$freezeDuration/price.text = "30" + " Points"
+				timesBoughtFreezeduration += 1
+		elif timesBoughtFreezeduration == 1:
+			if Global.points >= 30: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 30
 				Global.freezeDuration = 2
 				$freezeDuration/upgradeDisplay.text = "2 seconds"
-				$freezeDuration/price.text = "50" + " Points"
+				$freezeDuration/price.text = "60" + " Points"
 				timesBoughtFreezeduration += 1
 		elif timesBoughtFreezeduration == 2:
-			if Global.points >= 50: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-				Global.points -= 50
+			if Global.points >= 60: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+				Global.points -= 60
 				Global.freezeDuration = 1000
 				$freezeDuration/upgradeDisplay.text = "infinite"
 				$freezeDuration/price.visible = false

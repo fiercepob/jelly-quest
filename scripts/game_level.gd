@@ -30,14 +30,16 @@ func ready_two():
 		await get_tree().create_timer(waveSpawnInterval).timeout
 		spawn_wave()
 func ready_three():
-	if Global.level > 2 and Global.level < 7:
+	if Global.level == 2:
+		floatingBallSpawnInterval = 16
+	elif Global.level > 2 and Global.level < 7:
 		floatingBallSpawnInterval = 11
 	else:
 		floatingBallSpawnInterval = 7
 	
 	while true:
 		await get_tree().create_timer(floatingBallSpawnInterval).timeout
-		if Global.level > 2:
+		if Global.level > 1:
 			spawn_floatingBall()
 
 func spawn_point():

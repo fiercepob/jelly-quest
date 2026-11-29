@@ -6,8 +6,7 @@ var sinSpeed = 4
 var i = randf()
 
 func _ready():
-	
-	if Global.level > 2 and Global.level < 7:
+	if Global.level < 7:
 		waveSpeed = 4
 		sinSpeed = 4
 	else:
