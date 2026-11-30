@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://8g5gdv7d5nku" path="res://scripts/game_gui.gd" id="1_rj0yu"]
 [ext_resource type="Texture2D" uid="uid://bxi3b80pup065" path="res://assets/godot freezetimer.png" id="2_3hg37"]
 [ext_resource type="Texture2D" uid="uid://dfjx8imhp7oq4" path="res://assets/godot slam cooldown.png" id="2_7jjhd"]
+[ext_resource type="Texture2D" uid="uid://d2siydohwfsoy" path="res://assets/shop/godot double jump.png" id="4_3ccff"]
+[ext_resource type="Texture2D" uid="uid://bi4rqiykxa85v" path="res://assets/shop/godot slam.png" id="5_hkxd7"]
+[ext_resource type="Texture2D" uid="uid://crcku604q8772" path="res://assets/shop/godot freez.png" id="6_dej78"]
+[ext_resource type="Texture2D" uid="uid://cy8cqe1mfspyg" path="res://assets/shop/godot regen.png" id="7_b8x8f"]
+[ext_resource type="Texture2D" uid="uid://3fa11p0so24t" path="res://assets/godot healthDisplay.png" id="8_hkxd7"]
 
 [node name="gameGUI" type="CanvasLayer" unique_id=423937686]
 script = ExtResource("1_rj0yu")
@@ -51,3 +56,38 @@ offset_bottom = 33.714294
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 49
 text = "5.3"
+
+[node name="dbjumpAbilityIndicator" type="Sprite2D" parent="." unique_id=1336178136]
+position = Vector2(70.9563, 600.9375)
+scale = Vector2(0.7002427, 0.7002427)
+texture = ExtResource("4_3ccff")
+
+[node name="slamAbilityIndicator" type="Sprite2D" parent="." unique_id=986369133]
+position = Vector2(144.95628, 600.9375)
+scale = Vector2(0.7002427, 0.7002427)
+texture = ExtResource("5_hkxd7")
+
+[node name="freezeAbilityIndicator" type="Sprite2D" parent="." unique_id=272612442]
+position = Vector2(218.95636, 600.9375)
+scale = Vector2(0.7002427, 0.7002427)
+texture = ExtResource("6_dej78")
+
+[node name="regenAbilityIndicator" type="Sprite2D" parent="." unique_id=42226345]
+position = Vector2(292.95624, 600.9375)
+scale = Vector2(0.7002427, 0.7002427)
+texture = ExtResource("7_b8x8f")
+
+[node name="playerHealth" type="Sprite2D" parent="." unique_id=1919937902]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.2874999, 0.28749985)
+texture = ExtResource("8_hkxd7")
+
+[node name="Label" type="Label" parent="playerHealth" unique_id=741810034]
+offset_left = -74.10126
+offset_top = -63.478302
+offset_right = 74.89874
+offset_bottom = 55.521698
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 87
+text = "300"
+metadata/_edit_use_anchors_ = true

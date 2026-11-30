@@ -41,8 +41,8 @@ func _process(delta):
 			$doubleJump.input_pickable = false
 			$doubleJump/price.visible = false
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingSlam and mouseReleased:
-		if Global.points >= 20: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-			Global.points -= 20
+		if Global.points >= 15: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+			Global.points -= 15
 			Global.canSlam = true
 			var shop_sold = shop_sold_scene.instantiate()
 			shop_sold.position = Vector2(854,289)
@@ -51,8 +51,8 @@ func _process(delta):
 			$slam.input_pickable = false
 			$slam/price.visible = false
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingFreeze and mouseReleased:
-		if Global.points >= 40: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-			Global.points -= 40
+		if Global.points >= 25: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+			Global.points -= 25
 			Global.canFreeze = true
 			var shop_sold = shop_sold_scene.instantiate()
 			shop_sold.position = Vector2(854,412)
@@ -61,8 +61,8 @@ func _process(delta):
 			$freeze.input_pickable = false
 			$freeze/price.visible = false
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mouseTouchingRegen and mouseReleased:
-		if Global.points >= 40: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
-			Global.points -= 40
+		if Global.points >= 25: # SET THE PRICE ON THIS LINE AND THE NEXT LINE --------------------------------------------
+			Global.points -= 25
 			Global.canRegen = true
 			var shop_sold = shop_sold_scene.instantiate()
 			shop_sold.position = Vector2(854,549)

@@ -69,7 +69,7 @@ offset_right = 899.0
 offset_bottom = 363.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "20 points"
+text = "15 points"
 
 [node name="freeze" type="Area2D" parent="." unique_id=588826365]
 
@@ -89,7 +89,7 @@ offset_right = 899.0
 offset_bottom = 494.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "40 points"
+text = "25 points"
 
 [node name="regen" type="Area2D" parent="." unique_id=1159717914]
 
@@ -109,7 +109,7 @@ offset_right = 899.0
 offset_bottom = 625.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "40 points"
+text = "25 points"
 
 [node name="coinSpawnRate" type="Area2D" parent="." unique_id=1561767523]
 

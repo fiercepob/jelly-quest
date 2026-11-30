@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bl80y3unj05ln" path="res://assets/players/godot player5.png" id="11_gyjtv"]
 [ext_resource type="Texture2D" uid="uid://bxi3b80pup065" path="res://assets/godot freezetimer.png" id="16_3ktkq"]
 [ext_resource type="Script" uid="uid://dxero6m2lypla" path="res://scripts/freeze_timer.gd" id="17_gyjtv"]
+[ext_resource type="PackedScene" uid="uid://n5e0724dudxr" path="res://game_gui.tscn" id="18_gyjtv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emgcl"]
 size = Vector2(1181.5, 136)
@@ -144,6 +145,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 49
 text = "5.3"
 metadata/_edit_use_anchors_ = true
+
+[node name="gameGUI" parent="." unique_id=423937686 instance=ExtResource("18_gyjtv")]
 
 [connection signal="body_entered" from="Trampoline" to="Player" method="_on_trampoline_body_entered"]
 [connection signal="body_exited" from="Trampoline" to="Player" method="_on_trampoline_body_exited"]

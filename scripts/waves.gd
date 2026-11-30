@@ -11,9 +11,9 @@ func _ready():
 	elif Global.level == 2:
 		waveSpeed = 6
 	elif Global.level > 2 and Global.level < 7:
-		waveSpeed = 8
+		waveSpeed = 7.5
 	else:
-		waveSpeed = 10
+		waveSpeed = 8.5
 	
 	$wave.visible = false
 	Global.canDieFromWave = false

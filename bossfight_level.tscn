@@ -4,14 +4,20 @@
 [ext_resource type="Script" uid="uid://cfc163da365rn" path="res://scripts/bossfight_background.gd" id="2_vy2jq"]
 [ext_resource type="Texture2D" uid="uid://dnnd41n0ct6oj" path="res://assets/backgrounds/godot backgroudn alt.png" id="3_3pciw"]
 [ext_resource type="Texture2D" uid="uid://xliucdkrukal" path="res://assets/godot trampoline alt.png" id="4_3pciw"]
-[ext_resource type="Script" uid="uid://cvmnpugs4fgpu" path="res://scripts/player.gd" id="6_6110m"]
+[ext_resource type="Script" uid="uid://bpr7qtpvgkri7" path="res://scripts/bossfight_player.gd" id="5_6plgx"]
 [ext_resource type="Texture2D" uid="uid://ccs17xou1howm" path="res://assets/players/Godot Game Assets (1).png" id="7_u7ww4"]
 [ext_resource type="Texture2D" uid="uid://b2nl57knnd72e" path="res://assets/players/godot player2.png" id="8_ycn78"]
 [ext_resource type="Texture2D" uid="uid://2ew55jy7nkpu" path="res://assets/players/godot player3.png" id="9_0ygfm"]
 [ext_resource type="Texture2D" uid="uid://xyqdur5vhadj" path="res://assets/players/godot player4.png" id="10_n00lg"]
 [ext_resource type="Texture2D" uid="uid://bl80y3unj05ln" path="res://assets/players/godot player5.png" id="11_eadxp"]
+[ext_resource type="Script" uid="uid://caaf03eroktcn" path="res://scripts/boss.gd" id="13_tktxo"]
+[ext_resource type="Texture2D" uid="uid://c1og8t4n3mxwh" path="res://assets/godot BOSS.png" id="14_h0ep5"]
+[ext_resource type="Texture2D" uid="uid://17ywxhiein1n" path="res://assets/godot BOSS surprised.png" id="15_6plgx"]
+[ext_resource type="Texture2D" uid="uid://cb8jgqefmovbd" path="res://assets/godot BOSS yessss.png" id="16_4g7wy"]
 [ext_resource type="Texture2D" uid="uid://bxi3b80pup065" path="res://assets/godot freezetimer.png" id="16_4tg7b"]
+[ext_resource type="Texture2D" uid="uid://bukqjyp8uhcsx" path="res://assets/pixel.png" id="17_4g7wy"]
 [ext_resource type="Script" uid="uid://dxero6m2lypla" path="res://scripts/freeze_timer.gd" id="17_d46jy"]
+[ext_resource type="PackedScene" uid="uid://n5e0724dudxr" path="res://game_gui.tscn" id="18_2ew4d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emgcl"]
 size = Vector2(1181.5, 136)
@@ -21,6 +27,15 @@ radius = 41.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yyxg5"]
 size = Vector2(58.5, 675.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yyxg5"]
+radius = 85.00588
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05c30"]
+size = Vector2(1.0049438, 27.012531)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ew4d"]
+size = Vector2(46.39477, 1.0011902)
 
 [node name="bossfightLevel" type="Node2D" unique_id=1329617218]
 script = ExtResource("1_3pciw")
@@ -47,9 +62,9 @@ visible = false
 position = Vector2(581.25, 594)
 shape = SubResource("RectangleShape2D_emgcl")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1320809321 groups=["player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1320809321]
 position = Vector2(580, 427)
-script = ExtResource("6_6110m")
+script = ExtResource("5_6plgx")
 
 [node name="player1" type="Sprite2D" parent="Player" unique_id=1358102747]
 scale = Vector2(0.4, 0.4)
@@ -107,9 +122,61 @@ theme_override_font_sizes/font_size = 49
 text = "5.3"
 metadata/_edit_use_anchors_ = true
 
+[node name="Boss" type="Area2D" parent="." unique_id=1964867247]
+position = Vector2(589.885, 88)
+script = ExtResource("13_tktxo")
+
+[node name="default" type="Sprite2D" parent="Boss" unique_id=1660410388]
+modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
+scale = Vector2(0.81400967, 0.81400967)
+texture = ExtResource("14_h0ep5")
+
+[node name="ohNo" type="Sprite2D" parent="Boss" unique_id=1689324474]
+visible = false
+modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
+scale = Vector2(0.81400967, 0.81400967)
+texture = ExtResource("15_6plgx")
+
+[node name="happy" type="Sprite2D" parent="Boss" unique_id=1614981491]
+visible = false
+modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
+scale = Vector2(0.81400967, 0.81400967)
+texture = ExtResource("16_4g7wy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss" unique_id=2071312415]
+shape = SubResource("CircleShape2D_yyxg5")
+
+[node name="lasers" type="Area2D" parent="." unique_id=2052167936]
+visible = false
+
+[node name="vertical" type="Sprite2D" parent="lasers" unique_id=1953145495]
+modulate = Color(1, 0.19607843, 0.19607843, 0.23529412)
+scale = Vector2(52.937454, 1429.2344)
+texture = ExtResource("17_4g7wy")
+
+[node name="CollisionShape2DVertical" type="CollisionShape2D" parent="lasers" unique_id=1797164746]
+position = Vector2(0.40064323, -0.018806338)
+scale = Vector2(52.937, 52.937)
+shape = SubResource("RectangleShape2D_05c30")
+
+[node name="horizontal" type="Sprite2D" parent="lasers" unique_id=675535264]
+modulate = Color(1, 0.19607843, 0.19607843, 0.23529412)
+scale = Vector2(2456.49, 52.937)
+texture = ExtResource("17_4g7wy")
+
+[node name="CollisionShape2DHorizontal" type="CollisionShape2D" parent="lasers" unique_id=891751052]
+position = Vector2(-6.198883e-06, -0.50000095)
+scale = Vector2(52.937, 52.937)
+shape = SubResource("RectangleShape2D_2ew4d")
+
+[node name="gameGUI" parent="." unique_id=423937686 instance=ExtResource("18_2ew4d")]
+visible = false
+
 [connection signal="body_entered" from="Trampoline" to="Player" method="_on_trampoline_body_entered"]
 [connection signal="body_exited" from="Trampoline" to="Player" method="_on_trampoline_body_exited"]
 [connection signal="body_entered" from="leftWall" to="Player" method="_on_left_wall_body_entered"]
 [connection signal="body_exited" from="leftWall" to="Player" method="_on_left_wall_body_exited"]
 [connection signal="body_entered" from="rightWall" to="Player" method="_on_right_wall_body_entered"]
 [connection signal="body_exited" from="rightWall" to="Player" method="_on_right_wall_body_exited"]
+[connection signal="body_entered" from="lasers" to="Player" method="_on_lasers_body_entered"]
+[connection signal="body_exited" from="lasers" to="Player" method="_on_lasers_body_exited"]

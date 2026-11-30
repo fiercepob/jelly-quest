@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwdhg5g0xh72c"]
+
+[ext_resource type="Texture2D" uid="uid://3wyf6w28l407" path="res://assets/godot rolling ball hazard.png" id="1_hs7y5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yyxg5"]
+radius = 62.289646
+
+[node name="bossfightBall" type="Area2D" unique_id=957440269]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591989059]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("1_hs7y5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1228600454]
+shape = SubResource("CircleShape2D_yyxg5")
