@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bukqjyp8uhcsx" path="res://assets/pixel.png" id="17_4g7wy"]
 [ext_resource type="Script" uid="uid://dxero6m2lypla" path="res://scripts/freeze_timer.gd" id="17_d46jy"]
 [ext_resource type="PackedScene" uid="uid://n5e0724dudxr" path="res://game_gui.tscn" id="18_2ew4d"]
+[ext_resource type="Script" uid="uid://p7i323rsagrl" path="res://scripts/damage_overlay.gd" id="19_hs0ck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emgcl"]
 size = Vector2(1181.5, 136)
@@ -123,27 +124,25 @@ text = "5.3"
 metadata/_edit_use_anchors_ = true
 
 [node name="Boss" type="Area2D" parent="." unique_id=1964867247]
-position = Vector2(589.885, 88)
+position = Vector2(589.885, 63)
 script = ExtResource("13_tktxo")
 
 [node name="default" type="Sprite2D" parent="Boss" unique_id=1660410388]
-modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
 scale = Vector2(0.81400967, 0.81400967)
 texture = ExtResource("14_h0ep5")
 
 [node name="ohNo" type="Sprite2D" parent="Boss" unique_id=1689324474]
 visible = false
-modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
 scale = Vector2(0.81400967, 0.81400967)
 texture = ExtResource("15_6plgx")
 
 [node name="happy" type="Sprite2D" parent="Boss" unique_id=1614981491]
 visible = false
-modulate = Color(0.8235294, 0.8235294, 0.8235294, 1)
 scale = Vector2(0.81400967, 0.81400967)
 texture = ExtResource("16_4g7wy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss" unique_id=2071312415]
+visible = false
 shape = SubResource("CircleShape2D_yyxg5")
 
 [node name="lasers" type="Area2D" parent="." unique_id=2052167936]
@@ -172,11 +171,20 @@ shape = SubResource("RectangleShape2D_2ew4d")
 [node name="gameGUI" parent="." unique_id=423937686 instance=ExtResource("18_2ew4d")]
 visible = false
 
+[node name="damageOverlay" type="Sprite2D" parent="." unique_id=1878348714]
+visible = false
+modulate = Color(1, 0, 0, 1)
+position = Vector2(576.125, 324.125)
+scale = Vector2(1151.75, 647.74994)
+texture = ExtResource("17_4g7wy")
+script = ExtResource("19_hs0ck")
+
 [connection signal="body_entered" from="Trampoline" to="Player" method="_on_trampoline_body_entered"]
 [connection signal="body_exited" from="Trampoline" to="Player" method="_on_trampoline_body_exited"]
 [connection signal="body_entered" from="leftWall" to="Player" method="_on_left_wall_body_entered"]
 [connection signal="body_exited" from="leftWall" to="Player" method="_on_left_wall_body_exited"]
 [connection signal="body_entered" from="rightWall" to="Player" method="_on_right_wall_body_entered"]
 [connection signal="body_exited" from="rightWall" to="Player" method="_on_right_wall_body_exited"]
+[connection signal="body_entered" from="Boss" to="Player" method="_on_boss_body_entered"]
 [connection signal="body_entered" from="lasers" to="Player" method="_on_lasers_body_entered"]
 [connection signal="body_exited" from="lasers" to="Player" method="_on_lasers_body_exited"]

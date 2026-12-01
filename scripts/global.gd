@@ -12,6 +12,7 @@ var playerSprite = 1
 var time = 0
 var warningHeatInterval = 0.7
 var health = 0
+var bossHealth = 1000 # thing
 
 var pointSpawnRate = 2
 var goldPointChance = 0
@@ -26,6 +27,7 @@ var playerFrozen = false
 var canDieFromLasers = false
 var canDieFromWave = false
 var canDieFromFloatingBall = false
+var bossVulnerable = false
 
 var freezeCooldown = 3
 var slamCooldown = 3
@@ -42,6 +44,7 @@ func reload_game():
 	time = 0
 	warningHeatInterval = 0.7
 	health = 0
+	bossHealth = 1000
 
 	pointSpawnRate = 2
 	goldPointChance = 0
@@ -56,6 +59,7 @@ func reload_game():
 	canDieFromLasers = false
 	canDieFromWave = false
 	canDieFromFloatingBall = false
+	bossVulnerable = false
 	
 	freezeCooldown = 3
 	slamCooldown = 3

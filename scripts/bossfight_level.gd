@@ -16,3 +16,7 @@ func _process(delta):
 		Global.slamCooldownTimer -= delta
 	if Global.freezeCooldownTimer > -1:
 		Global.freezeCooldownTimer -= delta
+	
+	if Global.health < 0:
+		Global.gameEnd.emit()
+		

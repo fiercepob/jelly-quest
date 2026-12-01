@@ -83,11 +83,26 @@ scale = Vector2(0.2874999, 0.28749985)
 texture = ExtResource("8_hkxd7")
 
 [node name="Label" type="Label" parent="playerHealth" unique_id=741810034]
-offset_left = -74.10126
+offset_left = -81.05777
 offset_top = -63.478302
-offset_right = 74.89874
+offset_right = 67.94223
+offset_bottom = 177.5217
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 87
+text = "100"
+metadata/_edit_use_anchors_ = true
+
+[node name="bossHealth" type="Sprite2D" parent="." unique_id=2082778524]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.2874999, 0.28749985)
+texture = ExtResource("8_hkxd7")
+
+[node name="Label" type="Label" parent="bossHealth" unique_id=1886614867]
+offset_left = -101.92764
+offset_top = -63.478302
+offset_right = 97.07236
 offset_bottom = 55.521698
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 87
-text = "300"
+text = "1000"
 metadata/_edit_use_anchors_ = true

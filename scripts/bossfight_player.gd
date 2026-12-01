@@ -3,6 +3,9 @@ extends CharacterBody2D
 signal lasersAppeared
 
 var laserDamage = 30
+var bossCollisionDamage = 10
+var ballDamage = 15
+var playerBossDamage = 50
 
 var insideLasers = false
 var jumps = 0
@@ -23,6 +26,7 @@ var releasedSlam = true
 var hasPressedFreeze = false
 
 func _ready():
+	Global.gameEnd.connect(on_game_end)
 	Global.health = Global.bossfightMaxHealth
 	lasersAppeared.connect(on_lasers_appeared)
 	if Global.canRegen:
@@ -93,13 +97,33 @@ func _on_right_wall_body_exited(body: Node2D) -> void:
 func _on_lasers_body_entered(body: Node2D) -> void:
 	insideLasers = true
 	check_laser_collision()
+func _on_boss_body_entered(body: Node2D) -> void:
+	if Global.bossVulnerable:
+		yVel = jumpStrength * -1
+		Global.bossHealth -= playerBossDamage
+		$"../Boss".boss_damaged()
+	else:
+		Global.health -= bossCollisionDamage
+		$"../damageOverlay".damage_taken()
 func _on_lasers_body_exited(body: Node2D) -> void:
 	insideLasers = false
 func check_laser_collision():
 	if Global.canDieFromLasers and insideLasers:
 		Global.health -= laserDamage
+		$"../damageOverlay".damage_taken()
 func on_lasers_appeared():
 	check_laser_collision()
+func _on_bossfight_ball_body_entered(body: Node2D) -> void:
+	Global.health -= ballDamage
+	$"../damageOverlay".damage_taken()
+
+func on_game_end():
+	set_physics_process(false)
+	var i = 1.0
+	while i >= 0:
+		await get_tree().create_timer(0.05).timeout
+		modulate = Color(1,1,1,i)
+		i -= 0.1
 
 func _process(delta):
 	if Global.playerSprite == 1:
