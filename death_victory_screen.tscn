@@ -1,3 +1,18 @@
 [gd_scene format=3 uid="uid://cvllax2i6xxj7"]
 
+[ext_resource type="Script" uid="uid://i6enx0e72itr" path="res://scripts/death_victory_screen.gd" id="1_26xol"]
+[ext_resource type="Texture2D" uid="uid://dfg8ef44kfs0o" path="res://assets/Godot win screen.png" id="2_2n86v"]
+[ext_resource type="Texture2D" uid="uid://b2dg0ycjba3jf" path="res://assets/Godot death screen.png" id="3_bjqdg"]
+
 [node name="deathVictoryScreen" type="Node2D" unique_id=1025095707]
+position = Vector2(576, 324)
+script = ExtResource("1_26xol")
+
+[node name="win" type="Sprite2D" parent="." unique_id=84733938]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_2n86v")
+
+[node name="lose" type="Sprite2D" parent="." unique_id=47738074]
+visible = false
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_bjqdg")

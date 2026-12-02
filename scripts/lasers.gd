@@ -12,13 +12,16 @@ func _ready():
 		laserLifetime = 0.6
 	elif Global.level == 2:
 		Global.warningHeatInterval = 0.7
-		laserLifetime = 0.9
-	elif Global.level > 2 and Global.level < 7:
+		laserLifetime = 0.8
+	elif Global.level > 2 and Global.level < 5:
 		Global.warningHeatInterval = 0.6
 		laserLifetime = 1.2
+	elif Global.level > 4 and Global.level < 8:
+		Global.warningHeatInterval = 0.6
+		laserLifetime = 1.4
 	else:
 		Global.warningHeatInterval = 0.4
-		laserLifetime = 1.5
+		laserLifetime = 1.7
 	
 	while true:
 		await get_tree().create_timer(Interval).timeout

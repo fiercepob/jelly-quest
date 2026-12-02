@@ -18,6 +18,7 @@ var pointSpawnRate = 2
 var goldPointChance = 0
 var freezeDuration = 1000 # thing
 var bossfightMaxHealth = 100
+var won = false
 
 var canDoubleJump = true # thing
 var canSlam = true # thing
@@ -50,6 +51,7 @@ func reload_game():
 	goldPointChance = 0
 	freezeDuration = 1
 	bossfightMaxHealth = 100
+	won = false
 
 	canDoubleJump = false
 	canSlam = false

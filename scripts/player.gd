@@ -19,15 +19,15 @@ var hasPressedFreeze = false
 
 func _physics_process(delta):
 	yVel += gravity
-	if Input.is_key_pressed(KEY_A):
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 		xVel -= playerSpeed
-	if Input.is_key_pressed(KEY_D):
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 		xVel += playerSpeed
-	if Input.is_key_pressed(KEY_W) and jumps < 1 and releasedJump and Global.canDoubleJump:
+	if (Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)) and jumps < 1 and releasedJump and Global.canDoubleJump:
 		yVel = jumpStrength * -1
 		jumps += 1
 		releasedJump = false
-	if Input.is_key_pressed(KEY_S) and canSlam and not insideGround and releasedSlam and Global.canSlam and Global.slamCooldownTimer < 0:
+	if (Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) and canSlam and not insideGround and releasedSlam and Global.canSlam and Global.slamCooldownTimer < 0:
 		yVel = slamStrength
 		canSlam = false
 		releasedSlam = false
@@ -42,9 +42,9 @@ func _physics_process(delta):
 		else:
 			Global.playerFrozen = false
 			Global.freezeCooldownTimer = Global.freezeCooldown
-	if not Input.is_key_pressed(KEY_W):
+	if not Input.is_key_pressed(KEY_W) and not Input.is_key_pressed(KEY_UP):
 		releasedJump = true
-	if not Input.is_key_pressed(KEY_S):
+	if not Input.is_key_pressed(KEY_S) and not Input.is_key_pressed(KEY_DOWN):
 		releasedSlam = true
 	if not Input.is_key_pressed(KEY_E):
 		Global.freezeTimer = Global.freezeDuration

@@ -84,16 +84,16 @@ func _ready():
 
 func initialise_bouncing_ball_attack():
 	var i = 0
-	while i <= 5:
+	while i <= 9:
 		i += 1
 		bouncing_ball_attack()
-		await get_tree().create_timer(1.3).timeout
+		await get_tree().create_timer(0.65).timeout
 func initialise_falling_ball_attack():
 	var i = 0
-	while i <= 13:
+	while i <= 28:
 		i += 1
 		falling_ball_attack()
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.16).timeout
 
 func laser_attack():
 	var lasers = $"../lasers"
