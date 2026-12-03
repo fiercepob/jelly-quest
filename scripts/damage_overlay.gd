@@ -1,6 +1,7 @@
 extends Sprite2D
 
 func damage_taken():
+	$"../oofSound".play()
 	visible = true
 	var i = 0.4
 	while i > 0:

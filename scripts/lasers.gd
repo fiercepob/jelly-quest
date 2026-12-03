@@ -49,5 +49,6 @@ func _ready():
 		$laser.flip_h = false
 		position = Vector2(xPos, 576)
 		$laser.visible = true
+		$"../laserSound".play()
 		await get_tree().create_timer(laserLifetime).timeout
 		$laser.visible = false
