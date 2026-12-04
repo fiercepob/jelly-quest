@@ -8,6 +8,8 @@ func _ready():
 	Global.reload_game()
 	Global.roundStart.connect(round_start)
 	Global.roundEnd.connect(round_end)
+	Global.gameEnd.connect(game_end)
+	$shopLoop.play()
 
 func round_start():
 	Global.gameRunning = true
@@ -17,6 +19,16 @@ func round_start():
 	else:
 		game_level = game_level_scene.instantiate()
 	add_child(game_level)
+	if $shopLoop.playing:
+		$shopLoop.stop()
+	if Global.level == 10:
+		$bossfightLoop.play()
+	else:
+		$gameLoop.play()
+
+func game_end():
+	if $bossfightLoop.playing:
+		$bossfightLoop.stop()
 
 func round_end():
 	Global.gameRunning = false
@@ -24,3 +36,6 @@ func round_end():
 	if Global.level == 1:
 		var shop = shop_scene.instantiate()
 		add_child(shop)
+	if $gameLoop.playing:
+		$gameLoop.stop()
+	$shopLoop.play()

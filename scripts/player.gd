@@ -53,9 +53,11 @@ func _physics_process(delta):
 	if not Input.is_key_pressed(KEY_E):
 		Global.freezeTimer = Global.freezeDuration
 		Global.playerFrozen = false
-		if hasPressedFreeze and Global.freezeCooldownTimer < 0:
-			Global.freezeCooldownTimer = Global.freezeCooldown
+		if hasPressedFreeze:
 			hasPressedFreeze = false
+			if Global.freezeCooldownTimer < 0:
+				Global.freezeCooldownTimer = Global.freezeCooldown
+			
 		
 	xVel *= drag 
 	

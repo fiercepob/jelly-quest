@@ -25,7 +25,7 @@ func _process(delta):
 		$bossHealth.visible = true
 		$playerHealth/Label.text = str(Global.health)
 		$bossHealth/Label.text = str(Global.bossHealth)
-		$playerHealth.position = $"../Player".position + Vector2(0,-50)
+		$playerHealth.position = $"../Player".position + Vector2(0,45)
 		$bossHealth.position = $"../Boss".position + Vector2(0,70)
 		if Global.health > (Global.bossfightMaxHealth / 4) * 3:
 			$playerHealth.modulate = Color(0.0, 1.0, 0.0, 1.0)

@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://buliek7js4qsx"]
 
 [ext_resource type="Script" uid="uid://dsrv0t1xq15qr" path="res://scripts/main.gd" id="1_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://3jauhl07qq1v" path="res://audio/JellyBallOST1.mp3" id="3_lquwl"]
+[ext_resource type="AudioStream" uid="uid://c6ay6wjf7ix6m" path="res://audio/JellyBallOST2(shop).mp3" id="4_7mycd"]
+[ext_resource type="AudioStream" uid="uid://dbnl61mwe86sa" path="res://audio/JellyBallOST3(boss).mp3" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://b1ihwfomqauoc" path="res://start_menu.tscn" id="15_vivmo"]
 
 [node name="main" type="Node2D" unique_id=1077060002]
 script = ExtResource("1_1bvp3")
 
 [node name="startMenu" parent="." unique_id=46085361 instance=ExtResource("15_vivmo")]
+
+[node name="gameLoop" type="AudioStreamPlayer" parent="." unique_id=2040200]
+stream = ExtResource("3_lquwl")
+volume_db = -4.0
+
+[node name="shopLoop" type="AudioStreamPlayer" parent="." unique_id=76612035]
+stream = ExtResource("4_7mycd")
+volume_db = -1.0
+
+[node name="bossfightLoop" type="AudioStreamPlayer" parent="." unique_id=2073631511]
+stream = ExtResource("5_272bh")
+volume_db = 1.0

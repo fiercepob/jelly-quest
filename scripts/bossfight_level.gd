@@ -27,5 +27,9 @@ func on_game_end():
 	var death_victory_screen = death_victory_screen_scene.instantiate()
 	$"..".add_child(death_victory_screen)
 	$gameGUI.queue_free()
-	await get_tree().create_timer(3).timeout
+	if Global.won:
+		$winSound.play()
+	else:
+		$loseSound.play()
+	await get_tree().create_timer(20).timeout
 	queue_free()

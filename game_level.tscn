@@ -18,11 +18,11 @@
 [ext_resource type="Texture2D" uid="uid://bxi3b80pup065" path="res://assets/godot freezetimer.png" id="16_3ktkq"]
 [ext_resource type="Script" uid="uid://dxero6m2lypla" path="res://scripts/freeze_timer.gd" id="17_gyjtv"]
 [ext_resource type="PackedScene" uid="uid://n5e0724dudxr" path="res://game_gui.tscn" id="18_gyjtv"]
-[ext_resource type="AudioStream" uid="uid://dpnlocyxfym5q" path="res://audio/slime-rancher-slime-bounce.mp3" id="19_emgcl"]
-[ext_resource type="AudioStream" uid="uid://fuo8lccshu1i" path="res://audio/woosh_s21KzKN.mp3" id="20_tj1nq"]
-[ext_resource type="AudioStream" uid="uid://bu5lvx6ueqk7k" path="res://audio/minecraft-alpha-damage-sound-effect_MZWT8DO.mp3" id="21_tj1nq"]
-[ext_resource type="AudioStream" uid="uid://dclbrurol82is" path="res://audio/lightsaber_02 (mp3cut.net).mp3" id="22_f88ab"]
-[ext_resource type="AudioStream" uid="uid://03mvco7rovuh" path="res://audio/undertale-glass-break.mp3" id="23_2obac"]
+[ext_resource type="AudioStream" uid="uid://dpnlocyxfym5q" path="res://audio/slime-bounce.mp3" id="19_emgcl"]
+[ext_resource type="AudioStream" uid="uid://fuo8lccshu1i" path="res://audio/woosh.mp3" id="20_tj1nq"]
+[ext_resource type="AudioStream" uid="uid://bu5lvx6ueqk7k" path="res://audio/minecraft-alpha-damage-sound-effect.mp3" id="21_tj1nq"]
+[ext_resource type="AudioStream" uid="uid://dclbrurol82is" path="res://audio/laser.mp3" id="22_f88ab"]
+[ext_resource type="AudioStream" uid="uid://03mvco7rovuh" path="res://audio/glass-break.mp3" id="23_2obac"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emgcl"]
 size = Vector2(1181.5, 136)
@@ -155,28 +155,30 @@ metadata/_edit_use_anchors_ = true
 
 [node name="bounceSound" type="AudioStreamPlayer" parent="." unique_id=4542034]
 stream = ExtResource("19_emgcl")
+volume_db = 6.0
 pitch_scale = 2.5
 
 [node name="bounceSound2" type="AudioStreamPlayer" parent="." unique_id=2113068754]
 stream = ExtResource("19_emgcl")
-volume_db = -8.0
+volume_db = 2.0
 
 [node name="wooshSound" type="AudioStreamPlayer" parent="." unique_id=870920778]
 stream = ExtResource("20_tj1nq")
-volume_db = -5.0
+volume_db = 3.0
 pitch_scale = 2.0
 
 [node name="oofSound" type="AudioStreamPlayer" parent="." unique_id=643780714]
 stream = ExtResource("21_tj1nq")
+volume_db = 8.0
 
 [node name="laserSound" type="AudioStreamPlayer" parent="." unique_id=1889532029]
 stream = ExtResource("22_f88ab")
-volume_db = -15.0
+volume_db = -7.0
 pitch_scale = 0.7
 
 [node name="freezeSound" type="AudioStreamPlayer" parent="." unique_id=755567787]
 stream = ExtResource("23_2obac")
-volume_db = -12.0
+volume_db = -4.0
 pitch_scale = 0.8
 
 [connection signal="body_entered" from="Trampoline" to="Player" method="_on_trampoline_body_entered"]

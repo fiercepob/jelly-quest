@@ -19,10 +19,12 @@
 [ext_resource type="Script" uid="uid://dxero6m2lypla" path="res://scripts/freeze_timer.gd" id="17_d46jy"]
 [ext_resource type="PackedScene" uid="uid://n5e0724dudxr" path="res://game_gui.tscn" id="18_2ew4d"]
 [ext_resource type="Script" uid="uid://p7i323rsagrl" path="res://scripts/damage_overlay.gd" id="19_hs0ck"]
-[ext_resource type="AudioStream" uid="uid://dpnlocyxfym5q" path="res://audio/slime-rancher-slime-bounce.mp3" id="20_6110m"]
-[ext_resource type="AudioStream" uid="uid://fuo8lccshu1i" path="res://audio/woosh_s21KzKN.mp3" id="21_u7ww4"]
-[ext_resource type="AudioStream" uid="uid://bu5lvx6ueqk7k" path="res://audio/minecraft-alpha-damage-sound-effect_MZWT8DO.mp3" id="22_ycn78"]
-[ext_resource type="AudioStream" uid="uid://03mvco7rovuh" path="res://audio/undertale-glass-break.mp3" id="23_u7ww4"]
+[ext_resource type="AudioStream" uid="uid://dpnlocyxfym5q" path="res://audio/slime-bounce.mp3" id="20_6110m"]
+[ext_resource type="AudioStream" uid="uid://fuo8lccshu1i" path="res://audio/woosh.mp3" id="21_u7ww4"]
+[ext_resource type="AudioStream" uid="uid://bu5lvx6ueqk7k" path="res://audio/minecraft-alpha-damage-sound-effect.mp3" id="22_ycn78"]
+[ext_resource type="AudioStream" uid="uid://03mvco7rovuh" path="res://audio/glass-break.mp3" id="23_u7ww4"]
+[ext_resource type="AudioStream" uid="uid://bh51hwx3ibx71" path="res://audio/mario-odyssey-moon.mp3" id="24_0ygfm"]
+[ext_resource type="AudioStream" uid="uid://bjqujt5dbtvf1" path="res://audio/super-mario-bros_2.mp3" id="25_n00lg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emgcl"]
 size = Vector2(1181.5, 136)
@@ -183,27 +185,37 @@ scale = Vector2(1151.75, 647.74994)
 texture = ExtResource("17_4g7wy")
 script = ExtResource("19_hs0ck")
 
-[node name="bounceSound" type="AudioStreamPlayer" parent="." unique_id=1128809181]
+[node name="bounceSound" type="AudioStreamPlayer" parent="." unique_id=395304873]
 stream = ExtResource("20_6110m")
-volume_db = -8.0
+volume_db = 6.0
 pitch_scale = 2.5
 
-[node name="bounceSound2" type="AudioStreamPlayer" parent="." unique_id=1031601599]
+[node name="bounceSound2" type="AudioStreamPlayer" parent="." unique_id=195392304]
 stream = ExtResource("20_6110m")
-volume_db = -8.0
+volume_db = 2.0
 
-[node name="wooshSound" type="AudioStreamPlayer" parent="." unique_id=1603516121]
+[node name="wooshSound" type="AudioStreamPlayer" parent="." unique_id=1978095425]
 stream = ExtResource("21_u7ww4")
-volume_db = -5.0
+volume_db = 3.0
 pitch_scale = 2.0
 
-[node name="oofSound" type="AudioStreamPlayer" parent="." unique_id=2045325542]
+[node name="oofSound" type="AudioStreamPlayer" parent="." unique_id=1182247837]
 stream = ExtResource("22_ycn78")
+volume_db = 8.0
 
-[node name="freezeSound" type="AudioStreamPlayer" parent="." unique_id=1918659839]
+[node name="freezeSound" type="AudioStreamPlayer" parent="." unique_id=909532037]
 stream = ExtResource("23_u7ww4")
-volume_db = -12.0
+volume_db = -4.0
 pitch_scale = 0.8
+
+[node name="winSound" type="AudioStreamPlayer" parent="." unique_id=1767482464]
+process_mode = 3
+stream = ExtResource("24_0ygfm")
+volume_db = -8.0
+
+[node name="loseSound" type="AudioStreamPlayer" parent="." unique_id=138057377]
+process_mode = 3
+stream = ExtResource("25_n00lg")
 
 [connection signal="body_entered" from="Trampoline" to="Player" method="_on_trampoline_body_entered"]
 [connection signal="body_exited" from="Trampoline" to="Player" method="_on_trampoline_body_exited"]
